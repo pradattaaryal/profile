@@ -16,7 +16,7 @@ const Home = () => {
       <Header />
 
    
-      <main className="flex flex-col gap-24 w-full    mt-24">
+      <main className="flex flex-col gap-24 w-full    mt-8">
         <About />
 
         

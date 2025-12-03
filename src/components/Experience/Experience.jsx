@@ -5,27 +5,28 @@ import { motion } from "framer-motion"
 export default function Experience() {
   const experiences = [
     {
+      company: "Inficare pvt ltd",
+      role: "Backend Developer - I",
+      location: "Kathmandu",
+      startDate: "Nov 2025",
+      endDate: "Present",
+      isCurrent: true,
+      description:
+        "Developed, maintained, and optimized backend .Net fintech applications ",
+      techStack: [".Net","razor", "SQL", "SP"],
+    },
+    {
       company: "Web Expert Nepal",
       role: "Backend Software Developer",
       location: "Kathmandu",
       startDate: "July 2025",
-      endDate: "Present",
-      isCurrent: true,
+      endDate: "Nov 2025",
+      isCurrent: false,
       description:
         "Developed, maintained, and optimized backend applications with scalable API design and deployment best practices.",
       techStack: [".Net","Nest", "CI/CD", "Git"],
     },
-    {
-      company: "NeoMatrix",
-      role: "Full Stack Software Developer",
-      location: "Kathmandu",
-      startDate: "May 2025",
-      endDate: "July 2025",
-      isCurrent: false,
-      description:
-        "Built client-facing web apps and collaborated closely with design teams for responsive, accessible UX.",
-      techStack: ["NestJS", "Next.js", "Tailwind", "CI/CD", "Git"],
-    },
+     
     {
       company: "Kutumba Tech",
       role: "Full Stack Developer",
