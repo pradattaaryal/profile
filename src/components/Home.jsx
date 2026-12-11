@@ -1,29 +1,26 @@
 import { lazy, Suspense } from "react";
 import Header from "./Header/Header";
 import About from "./About/About";
+import Skill from "./Skill/Skill";
 
-const Skill = lazy(() => import("./Skill/Skill"));
 const Portfolio = lazy(() => import("./Portfolio/Portfolio"));
-const Footer = lazy(() => import("./Footer/Footer"));
 const Experience = lazy(() => import("./Experience/Experience"));
-const Label = lazy(() => import("./Marquee/Marquee"));
+const Contact = lazy(() => import("./Contact/Contact"));
 
 const Home = () => {
   return (
-    <div className="flex min-h-screen w-full flex-col overflow-x-hidden bg-canvas text-ink">
+    <div className="flex min-h-screen w-full flex-col overflow-x-hidden bg-canvas text-ink md:pb-40">
       <Header />
 
-      <main className="flex w-full flex-col pt-[calc(4rem+env(safe-area-inset-top))]">
+      <main className="flex w-full flex-col pt-[calc(4rem+env(safe-area-inset-top))] md:pt-6">
         <About />
+        <Skill />
         <Suspense fallback={<div className="px-4 py-16 text-center text-muted">Loading...</div>}>
           <Experience />
           <Portfolio />
-          <Label />
-          <Skill />
+          <Contact />
         </Suspense>
       </main>
-
-      <Footer />
     </div>
   );
 };

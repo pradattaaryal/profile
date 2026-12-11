@@ -35,6 +35,8 @@
   touch-action: pan-y;
   width: min(100%, 400px);
   margin-inline: auto;
+  margin-top: -36px;
+  padding-top: 36px;
 }
 
 .pc-card-wrapper::before {
@@ -181,21 +183,24 @@
 }
 
 .pc-avatar-content {
-  mix-blend-mode: screen;
+  mix-blend-mode: normal;
   overflow: hidden;
 }
 
 .pc-avatar-content .avatar {
   width: 100%;
-  height: 100%; /* Add this to make it full height as well */
+  height: 100%;
   position: absolute;
-  left: 0; /* Change from 50% to 0 */
-  transform: none; /* Remove the translateX transform */
-  bottom: 0; /* Change from 2px to 0 */
-  top: 0; /* Add this to stretch to top */
-  opacity: calc(1.75 - var(--pointer-from-center));
-  object-fit: cover; /* This ensures the image covers the area while maintaining aspect ratio */
+  left: 0;
+  transform: none;
+  bottom: 0;
+  top: 0;
+  opacity: 1;
+  filter: none;
+  object-fit: cover;
+  object-position: center 18%;
 }
+
 .pc-avatar-content::before {
   content: "";
   position: absolute;
@@ -293,7 +298,7 @@
   position: relative;
   transform: translate3d(calc(var(--pointer-from-left) * -6px + 3px), calc(var(--pointer-from-top) * -6px + 3px), 0.1px) !important;
   z-index: 5;
-  mix-blend-mode: luminosity;
+  mix-blend-mode: normal;
 }
 
 .pc-details {

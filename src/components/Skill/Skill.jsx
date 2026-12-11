@@ -1,30 +1,57 @@
-const Skill = () => {
-  const studentData = {
-    skills: [
-      {
-        Backend: ".Net, Node, Django, Nest js",
-        Frontend: "React, Tailwind, TS, Next JS",
-        deploy: "Git, Gitlab, Genkins, Docker, AWS",
-      },
-    ],
-    interests: ["Devops", "Backend Development", "System Architecture"],
-  };
+import { FaAws, FaDocker, FaNodeJs, FaPython, FaReact } from "react-icons/fa";
+import {
+  SiDotnet,
+  SiFastapi,
+  SiNestjs,
+  SiNextdotjs,
+  SiPostgresql,
+  SiPrisma,
+  SiRedis,
+  SiTailwindcss,
+  SiTypescript,
+} from "react-icons/si";
 
+const skills = [
+  { name: "NestJS", Icon: SiNestjs, color: "#E0234E" },
+  { name: ".NET", Icon: SiDotnet, color: "#512BD4" },
+  { name: "Node.js", Icon: FaNodeJs, color: "#339933" },
+  { name: "React", Icon: FaReact, color: "#61DAFB" },
+  { name: "TypeScript", Icon: SiTypescript, color: "#3178C6" },
+  { name: "Next.js", Icon: SiNextdotjs, color: "var(--fg)" },
+  { name: "Tailwind", Icon: SiTailwindcss, color: "#06B6D4" },
+  { name: "PostgreSQL", Icon: SiPostgresql, color: "#4169E1" },
+  { name: "Prisma", Icon: SiPrisma, color: "var(--fg)" },
+  { name: "Redis", Icon: SiRedis, color: "#DC382D" },
+  { name: "FastAPI", Icon: SiFastapi, color: "#009688" },
+  { name: "Python", Icon: FaPython, color: "#3776AB" },
+  { name: "Docker", Icon: FaDocker, color: "#2496ED" },
+  { name: "AWS", Icon: FaAws, color: "#FF9900" },
+];
+
+const Skill = () => {
   return (
     <section
-      className="scroll-mt-24 mx-auto flex w-full max-w-page flex-col items-center px-4 py-16 sm:px-6 sm:py-20 lg:px-8 lg:py-24"
+      className="scroll-mt-24 mx-auto w-full max-w-page px-4 pb-16 pt-[calc(5vh+0.5rem)] sm:px-6 sm:pb-20 sm:pt-[calc(5vh+1rem)] lg:px-8 lg:pb-24"
       id="skill"
     >
       <div className="text-center">
-        <h2 className="text-3xl text-ink sm:text-4xl lg:text-5xl">Skills</h2>
-        <p className="mt-2 text-base font-normal text-muted sm:text-lg">My technical level</p>
+        <h2 className="text-3xl text-ink sm:text-4xl lg:text-5xl">Experties</h2>
       </div>
 
-      <div className="mt-6 w-full max-w-3xl rounded-xl border-2 border-line bg-surface p-4 shadow-[var(--shadow)] sm:p-6 lg:p-10">
-        <pre className="overflow-x-auto whitespace-pre-wrap break-words text-left font-mono text-xs font-normal leading-relaxed text-ink sm:text-sm md:text-base">
-          {JSON.stringify(studentData, null, 2)}
-        </pre>
-      </div>
+      <ul className="mx-auto mt-8 grid max-w-5xl grid-cols-2 gap-3 min-[420px]:grid-cols-3 sm:grid-cols-4 md:grid-cols-7">
+        {skills.map((item) => {
+          const Icon = item.Icon;
+          return (
+            <li
+              key={item.name}
+              className="flex flex-col items-center justify-center gap-3 rounded-2xl border border-line-soft bg-surface px-2 py-4 text-center"
+            >
+              <Icon className="text-4xl sm:text-5xl" style={{ color: item.color }} aria-hidden="true" />
+              <span className="text-xs font-medium text-ink sm:text-sm">{item.name}</span>
+            </li>
+          );
+        })}
+      </ul>
     </section>
   );
 };

@@ -1,4 +1,5 @@
-import y from "./image.jpg";
+import portrait from "./alternateimage.jpeg";
+import portraitAlt from "./image.jpg";
 import CV from "./CV.pdf";
 import { IoDocumentTextOutline, IoLocationOutline } from "react-icons/io5";
 import { MdOutlineMailOutline } from "react-icons/md";
@@ -11,7 +12,7 @@ const AboutMe = () => {
 
   return (
     <section
-      className="scroll-mt-24 mx-auto w-full max-w-page px-4 py-12 sm:px-6 sm:py-16 lg:px-8 lg:py-24"
+      className="scroll-mt-24 mx-auto w-full max-w-page px-4 pb-6 pt-12 sm:px-6 sm:pb-8 sm:pt-16 lg:px-8 lg:pt-24"
       id="home"
     >
       <div className="grid items-center gap-10 lg:grid-cols-2 lg:gap-14">
@@ -21,7 +22,8 @@ const AboutMe = () => {
             handle="Pradatta Aryal"
             status="Online"
             contactText="Contact Me"
-            avatarUrl={y}
+            avatarUrl={portrait}
+            alternateAvatarUrl={portraitAlt}
             showUserInfo={true}
             enableTilt={true}
             enableMobileTilt={false}
@@ -39,12 +41,12 @@ const AboutMe = () => {
               Hi, I&apos;m Pradatta Aryal
             </h1>
             <p className="mt-2 font-sans text-lg font-medium leading-snug text-ink sm:text-xl lg:text-2xl">
-              Full-Stack Developer & DevOps Enthusiast
+              Full-Stack Developer
             </p>
             <p className="mt-4 max-w-prose text-base leading-relaxed text-muted sm:text-lg">
-              I&apos;m a Full-Stack Developer exploring DevOps with a strong interest in modern
-              tools and practices. Curious and driven, I&apos;m always learning and sharpening my
-              skills to build better systems.
+              Experienced full-stack developer working with NestJS, .NET, Node, React, and
+              TypeScript, including clean architecture, CQRS, and MediatR. 4+ years with AWS,
+              Docker, and scalable web development.
             </p>
           </div>
 

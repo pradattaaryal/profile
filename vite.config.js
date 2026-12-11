@@ -1,5 +1,6 @@
-import { defineConfig } from 'vite'
-import react from '@vitejs/plugin-react'
+import { fileURLToPath, URL } from "node:url";
+import { defineConfig } from "vite";
+import react from "@vitejs/plugin-react";
 
 // Answers the virtual module a previously installed PWA plugin injected into cached HTML.
 function stalePwaEntry() {
@@ -23,8 +24,13 @@ function stalePwaEntry() {
 // https://vitejs.dev/config/
 export default defineConfig({
   plugins: [stalePwaEntry(), react()],
+  resolve: {
+    alias: {
+      "@": fileURLToPath(new URL("./src", import.meta.url)),
+    },
+  },
   server: {
     port: 5173,
     strictPort: false,
   },
-})
+});

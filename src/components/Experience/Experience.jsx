@@ -3,36 +3,37 @@ import { motion } from "framer-motion";
 export default function Experience() {
   const experiences = [
     {
-      company: "Inficare pvt ltd",
-      role: "Backend Developer - I",
-      location: "Kathmandu",
-      startDate: "Nov 2025",
+      company: "Life Crayon Style",
+      role: "Backend / Full-Stack Developer",
+      location: "Japan, Remote",
+      startDate: "2026",
       endDate: "Present",
       isCurrent: true,
-      description: "Developed, maintained, and optimized backend .Net fintech applications ",
-      techStack: [".Net", "razor", "SQL", "SP"],
+      description:
+        "Shipped Kenwa Hub for construction workforce management, a FastAPI pipeline processing 267,000+ store records, and DIAMONDFIX Studio for diamond-bead image export.",
+      techStack: ["NestJS", "Prisma", "PostgreSQL", "Redis", "React", "Expo", "FastAPI"],
     },
     {
       company: "Web Expert Nepal",
-      role: "Backend Software Developer",
-      location: "Kathmandu",
-      startDate: "July 2025",
-      endDate: "Nov 2025",
+      role: "Associate Backend",
+      location: "",
+      startDate: "2025",
+      endDate: "2026",
       isCurrent: false,
       description:
-        "Developed, maintained, and optimized backend applications with scalable API design and deployment best practices.",
-      techStack: [".Net", "Nest", "CI/CD", "Git"],
+        "Built backends with NestJS, WordPress, and Strapi, plus React and React Native clients. Added Redis caching, Bull queues, and staging deploys with the team.",
+      techStack: ["NestJS", "WordPress", "Strapi", "React", "Redis"],
     },
     {
-      company: "Kutumba Tech",
-      role: "Full Stack Developer",
-      location: "Hetauda",
-      startDate: "July 2023",
-      endDate: "May 2025",
+      company: "Kutumba",
+      role: "Full Stack Software Developer",
+      location: "",
+      startDate: "2022",
+      endDate: "2025",
       isCurrent: false,
       description:
-        "Developed an Online Health Care System with CI/CD pipelines and modular frontend/backend structure.",
-      techStack: ["React", ".NET", "SQL", "Docker", "TypeScript"],
+        "Delivered healthcare, logistics, and fintech products with payments (Stripe, Khalti, eSewa), SignalR and RabbitMQ notifications, Redis caching, and package subscriptions.",
+      techStack: [".NET", "React", "SignalR", "RabbitMQ", "Redis"],
     },
   ];
 
@@ -72,7 +73,7 @@ export default function Experience() {
                   <div className="min-w-0">
                     <h3 className="text-xl sm:text-2xl">{exp.role}</h3>
                     <p className="mt-1 text-sm text-muted group-hover:text-inverse-muted">
-                      {exp.company} • {exp.location}
+                      {exp.location ? `${exp.company} • ${exp.location}` : exp.company}
                     </p>
                   </div>
 
@@ -114,8 +115,7 @@ export default function Experience() {
           className="mt-12 text-center sm:mt-16"
         >
           <p className="mx-auto max-w-3xl text-sm font-medium text-muted sm:text-base">
-            Always exploring new technologies, refining backend architecture, and leading scalable
-            systems.
+            4+ years building scalable web systems with NestJS, .NET, React, AWS, and Docker.
           </p>
         </motion.div>
       </div>

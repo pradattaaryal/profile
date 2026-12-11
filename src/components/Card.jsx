@@ -1,4 +1,4 @@
-import React, { useEffect, useRef, useCallback, useMemo } from "react";
+import React, { useEffect, useRef, useCallback, useMemo, useState } from "react";
 import "./ProfileCard.css";
 
 const DEFAULT_BEHIND_GRADIENT =
@@ -13,6 +13,7 @@ const ANIMATION_CONFIG = {
   INITIAL_X_OFFSET: 70,
   INITIAL_Y_OFFSET: 60,
   DEVICE_BETA_OFFSET: 20,
+  PHOTO_IN_DELAY: 180,
 };
 
 const clamp = (value, min = 0, max = 100) =>
@@ -35,6 +36,7 @@ const easeInOutCubic = (x) =>
 
 const ProfileCardComponent = ({
   avatarUrl = "<Placeholder for avatar URL>",
+  alternateAvatarUrl,
   iconUrl = "<Placeholder for icon URL>",
   grainUrl = "<Placeholder for grain URL>",
   behindGradient,
@@ -55,6 +57,14 @@ const ProfileCardComponent = ({
 }) => {
   const wrapRef = useRef(null);
   const cardRef = useRef(null);
+  const photoTimerRef = useRef(0);
+  const [altPhoto, setAltPhoto] = useState(false);
+  const [tilting, setTilting] = useState(false);
+
+  const clearPhotoTimer = useCallback(() => {
+    window.clearTimeout(photoTimerRef.current);
+    photoTimerRef.current = 0;
+  }, []);
 
   const animationHandlers = useMemo(() => {
     if (!enableTilt) return null;
@@ -159,8 +169,13 @@ const ProfileCardComponent = ({
     if (!card || !wrap || !animationHandlers) return;
 
     animationHandlers.cancelAnimation();
-    wrap.classList.add("active");
-    card.classList.add("active");
+    setTilting(true);
+    if (!photoTimerRef.current) {
+      photoTimerRef.current = window.setTimeout(() => {
+        photoTimerRef.current = 0;
+        setAltPhoto((current) => !current);
+      }, ANIMATION_CONFIG.PHOTO_IN_DELAY);
+    }
   }, [animationHandlers]);
 
   const handlePointerLeave = useCallback(
@@ -170,6 +185,7 @@ const ProfileCardComponent = ({
 
       if (!card || !wrap || !animationHandlers) return;
 
+      setTilting(false);
       animationHandlers.createSmoothAnimation(
         ANIMATION_CONFIG.SMOOTH_DURATION,
         event.offsetX,
@@ -177,8 +193,6 @@ const ProfileCardComponent = ({
         card,
         wrap
       );
-      wrap.classList.remove("active");
-      card.classList.remove("active");
     },
     [animationHandlers]
   );
@@ -232,9 +246,9 @@ const ProfileCardComponent = ({
       }
     };
 
-    card.addEventListener("pointerenter", pointerEnterHandler);
-    card.addEventListener("pointermove", pointerMoveHandler);
-    card.addEventListener("pointerleave", pointerLeaveHandler);
+    wrap.addEventListener("pointerenter", pointerEnterHandler);
+    wrap.addEventListener("pointermove", pointerMoveHandler);
+    wrap.addEventListener("pointerleave", pointerLeaveHandler);
     card.addEventListener("click", handleClick);
 
     const initialX = wrap.clientWidth - ANIMATION_CONFIG.INITIAL_X_OFFSET;
@@ -250,12 +264,13 @@ const ProfileCardComponent = ({
     );
 
     return () => {
-      card.removeEventListener("pointerenter", pointerEnterHandler);
-      card.removeEventListener("pointermove", pointerMoveHandler);
-      card.removeEventListener("pointerleave", pointerLeaveHandler);
+      wrap.removeEventListener("pointerenter", pointerEnterHandler);
+      wrap.removeEventListener("pointermove", pointerMoveHandler);
+      wrap.removeEventListener("pointerleave", pointerLeaveHandler);
       card.removeEventListener("click", handleClick);
       window.removeEventListener('deviceorientation', deviceOrientationHandler);
       animationHandlers.cancelAnimation();
+      clearPhotoTimer();
     };
   }, [
     enableTilt,
@@ -265,6 +280,7 @@ const ProfileCardComponent = ({
     handlePointerEnter,
     handlePointerLeave,
     handleDeviceOrientation,
+    clearPhotoTimer,
   ]);
 
   const cardStyle = useMemo(
@@ -287,17 +303,17 @@ const ProfileCardComponent = ({
   return (
     <div
       ref={wrapRef}
-      className={`pc-card-wrapper ${className}`.trim()}
+      className={`pc-card-wrapper${tilting ? " active" : ""} ${className}`.trim()}
       style={cardStyle}
     >
-      <section ref={cardRef} className="pc-card">
+      <section ref={cardRef} className={`pc-card${tilting ? " active" : ""}`}>
         <div className="pc-inside">
           <div className="pc-shine" />
           <div className="pc-glare" />
           <div className="pc-content pc-avatar-content">
             <img
               className="avatar"
-              src={avatarUrl}
+              src={altPhoto && alternateAvatarUrl ? alternateAvatarUrl : avatarUrl}
               alt={`${name || "User"} avatar`}
               loading="lazy"
               onError={(e) => {
@@ -310,7 +326,7 @@ const ProfileCardComponent = ({
                 <div className="pc-user-details">
                   <div className="pc-mini-avatar">
                     <img
-                      src={miniAvatarUrl || avatarUrl}
+                      src={miniAvatarUrl || (altPhoto && alternateAvatarUrl ? alternateAvatarUrl : avatarUrl)}
                       alt={`${name || "User"} mini avatar`}
                       loading="lazy"
                       onError={(e) => {
