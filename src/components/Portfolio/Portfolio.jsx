@@ -1,10 +1,10 @@
-import React, { useMemo, useState, useCallback } from 'react';
-import { motion } from 'framer-motion';
-import { FaArrowUpRightFromSquare } from 'react-icons/fa6';
-import data from './data';
-import LazyImage from './LazyImage';
+import { useMemo, useState, useCallback } from "react";
+import { motion } from "framer-motion";
+import { FaArrowUpRightFromSquare } from "react-icons/fa6";
+import data from "./data";
+import LazyImage from "./LazyImage";
 
-const categories = ['All', 'Fullstack', 'Devops', 'Frontend'];
+const categories = ["All", "Fullstack", "Devops", "Frontend"];
 
 const projectVariants = {
   hidden: { opacity: 0, y: 30 },
@@ -12,87 +12,87 @@ const projectVariants = {
     opacity: 1,
     y: 0,
     transition: {
-      delay: i * 0.1, // reduced delay for performance
+      delay: i * 0.08,
       duration: 0.5,
-      ease: 'easeOut',
+      ease: "easeOut",
     },
   }),
 };
 
 const Portfolio = () => {
-  const [filter, setFilter] = useState('All');
+  const [filter, setFilter] = useState("All");
 
   const filteredData = useMemo(() => {
-    return filter === 'All' ? data : data.filter((item) => item.cat === filter);
+    return filter === "All" ? data : data.filter((item) => item.cat === filter);
   }, [filter]);
 
   const openLinks = useCallback((e, link1, link2) => {
     e.preventDefault();
-    window.open(link1, '_blank');
-    if (link2) window.open(link2, '_blank');
+    window.open(link1, "_blank");
+    if (link2) window.open(link2, "_blank");
   }, []);
 
   return (
-    <div id="projects" className="bg-white text-black py-20 px-6 md:px-16">
-      <motion.div
-        initial={{ opacity: 0, y: -40 }}
-        whileInView={{ opacity: 1, y: 0 }}
-        viewport={{ once: true }}
-        transition={{ duration: 0.6 }}
-        className="text-center mb-6"
-      >
-        <h2 className="text-4xl md:text-5xl font-bold">Projects</h2>
-        <p className="text-gray-700 mt-2 text-lg">Most recent work</p>
-      </motion.div>
+    <section id="projects" className="scroll-mt-24 bg-canvas px-4 py-16 text-ink sm:px-6 sm:py-20 lg:px-8 lg:py-24">
+      <div className="mx-auto max-w-page">
+        <motion.div
+          initial={{ opacity: 0, y: -40 }}
+          whileInView={{ opacity: 1, y: 0 }}
+          viewport={{ once: true }}
+          transition={{ duration: 0.6 }}
+          className="mb-6 text-center sm:mb-8"
+        >
+          <h2 className="text-3xl sm:text-4xl lg:text-5xl">Projects</h2>
+          <p className="mt-2 text-base text-muted sm:text-lg">Most recent work</p>
+        </motion.div>
 
-      <div className="flex flex-wrap justify-center gap-2 mb-10">
-        {categories.map((cat) => (
-          <button
-            key={cat}
-            onClick={() => setFilter(cat)}
-            className={`border-2 border-black px-4 py-2 text-sm sm:text-base font-medium rounded-full transition ${
-              filter === cat
-                ? 'bg-black text-white'
-                : 'bg-white text-black hover:bg-gray-100'
-            }`}
-          >
-            {cat}
-          </button>
-        ))}
-      </div>
+        <div className="mb-8 flex flex-wrap justify-center gap-2 sm:mb-10">
+          {categories.map((cat) => (
+            <button
+              key={cat}
+              type="button"
+              onClick={() => setFilter(cat)}
+              className={`rounded-full border-2 border-line px-4 py-2 font-sans text-sm font-medium transition sm:text-base ${
+                filter === cat
+                  ? "bg-inverse text-inverse-ink"
+                  : "bg-surface text-ink hover:bg-chip"
+              }`}
+            >
+              {cat}
+            </button>
+          ))}
+        </div>
 
-      <div className="grid gap-6 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 max-w-6xl mx-auto">
-        {filteredData.map((item, index) => (
-          <motion.a
-            key={item.id}
-            href={item.link}
-            onClick={(e) => openLinks(e, item.link, item.link2)}
-            custom={index}
-            initial="hidden"
-            whileInView="visible"
-            viewport={{ once: true, amount: 0.2 }}
-            variants={projectVariants}
-          >
-            <div className="border-2 border-black hover:shadow-black hover:shadow-2xl rounded-xl overflow-hidden hover:scale-[1.02] transition-transform bg-white">
-              <div className="h-[160px] sm:h-[180px]">
-                <LazyImage
-                  src={item.src}
-                  alt={item.title}
-                  className="object-cover w-full h-full"
-                />
-              </div>
-              <div className="p-4">
-                <h3 className="font-semibold text-lg mb-2">{item.title}</h3>
-                <div className="flex items-center text-sm text-gray-700">
-                  <span>Demo</span>
-                  <FaArrowUpRightFromSquare className="ml-2" />
+        <div className="grid grid-cols-1 gap-5 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4">
+          {filteredData.map((item, index) => (
+            <motion.a
+              key={item.id}
+              href={item.link}
+              onClick={(e) => openLinks(e, item.link, item.link2)}
+              custom={index}
+              initial="hidden"
+              whileInView="visible"
+              viewport={{ once: true, amount: 0.2 }}
+              variants={projectVariants}
+              className="min-w-0"
+            >
+              <div className="h-full overflow-hidden rounded-xl border-2 border-line bg-surface transition-transform hover:scale-[1.02] hover:shadow-[var(--shadow)]">
+                <div className="h-48 sm:h-44">
+                  <LazyImage src={item.src} alt={item.title} className="h-full w-full object-cover" />
+                </div>
+                <div className="p-4">
+                  <h3 className="mb-2 text-base sm:text-lg">{item.title}</h3>
+                  <div className="flex items-center text-sm text-muted">
+                    <span>Demo</span>
+                    <FaArrowUpRightFromSquare className="ml-2" />
+                  </div>
                 </div>
               </div>
-            </div>
-          </motion.a>
-        ))}
+            </motion.a>
+          ))}
+        </div>
       </div>
-    </div>
+    </section>
   );
 };
 

@@ -1,13 +1,129 @@
 @tailwind base;
 @tailwind components;
 @tailwind utilities;
-::-webkit-scrollbar {
-  display: none; /* Hide scrollbar */
-}
-body {
-  cursor: url('./Public/Images/cursor-default.png') 1 1, auto;
+
+/* Day theme is the current black-on-white palette.
+   Night theme inverts those roles: light surfaces become dark, ink becomes light. */
+:root {
+  --bg: #ffffff;
+  --fg: #111827;
+  --muted: #4b5563;
+  --subtle: #6b7280;
+  --border: #111111;
+  --border-soft: #e5e7eb;
+  --surface: #ffffff;
+  --header-bg: rgba(255, 255, 255, 0.82);
+  --inverse-bg: #111111;
+  --inverse-fg: #ffffff;
+  --inverse-muted: #d1d5db;
+  --chip-bg: #f3f4f6;
+  --chip-fg: #111827;
+  --chip-border: #d1d5db;
+  --inverse-chip-bg: #1f2937;
+  --inverse-chip-fg: #ffffff;
+  --inverse-chip-border: #374151;
+  --accent-from: #93c5fd;
+  --accent-to: #d8b4fe;
+  --accent-ink: #111827;
+  --accent-muted: #4b5563;
+  --shadow: 0 16px 40px rgba(17, 17, 17, 0.12);
+  color-scheme: light;
 }
 
-a:hover, button:hover, .hover-target:hover {
-  cursor: url('./Public/Images/cursor-hover.png') 1 1, pointer;
+.dark {
+  --bg: #050505;
+  --fg: #f5f5f5;
+  --muted: #d4d4d4;
+  --subtle: #a3a3a3;
+  --border: #f5f5f5;
+  --border-soft: #2e2e2e;
+  --surface: #0c0c0c;
+  --header-bg: rgba(5, 5, 5, 0.82);
+  --inverse-bg: #f5f5f5;
+  --inverse-fg: #111111;
+  --inverse-muted: #525252;
+  --chip-bg: #171717;
+  --chip-fg: #f5f5f5;
+  --chip-border: #3f3f3f;
+  --inverse-chip-bg: #e5e5e5;
+  --inverse-chip-fg: #111111;
+  --inverse-chip-border: #d4d4d4;
+  --accent-from: #1e3a5f;
+  --accent-to: #3b1764;
+  --accent-ink: #f5f5f5;
+  --accent-muted: #e5e5e5;
+  --shadow: 0 16px 40px rgba(0, 0, 0, 0.45);
+  color-scheme: dark;
+}
+
+html {
+  scroll-behavior: smooth;
+  scroll-padding-top: 5.5rem;
+}
+
+html,
+body,
+#root {
+  min-height: 100%;
+  background: var(--bg);
+  color: var(--fg);
+}
+
+body {
+  overflow-x: hidden;
+  font-family: "Source Sans 3", ui-sans-serif, system-ui, sans-serif;
+  font-weight: 400;
+  line-height: 1.6;
+  letter-spacing: 0;
+  cursor: url("./Public/Images/cursor-default.png") 1 1, auto;
+  transition: background-color 0.25s ease, color 0.25s ease;
+}
+
+h1,
+h2,
+h3,
+h4 {
+  font-family: "Source Sans 3", ui-sans-serif, system-ui, sans-serif;
+  font-weight: 600;
+  line-height: 1.15;
+  letter-spacing: -0.02em;
+}
+
+button,
+input,
+textarea {
+  font-family: inherit;
+}
+
+pre,
+code {
+  font-family: "IBM Plex Mono", ui-monospace, monospace;
+  font-weight: 400;
+  letter-spacing: 0;
+}
+
+a:hover,
+button:hover,
+.hover-target:hover {
+  cursor: url("./Public/Images/cursor-hover.png") 1 1, pointer;
+}
+
+::-webkit-scrollbar {
+  width: 10px;
+  height: 10px;
+}
+
+::-webkit-scrollbar-thumb {
+  background: var(--border);
+  border-radius: 999px;
+  border: 2px solid var(--bg);
+}
+
+.landing-title {
+  background: var(--fg);
+  background-clip: text;
+  -webkit-background-clip: text;
+  -webkit-text-stroke-color: transparent;
+  -webkit-text-stroke-width: calc(1em / 16);
+  color: transparent;
 }

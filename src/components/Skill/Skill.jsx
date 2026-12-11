@@ -1,38 +1,31 @@
-import React from "react";
-
 const Skill = () => {
   const studentData = {
-    
-    "skills": 
-    [
+    skills: [
       {
-        "Backend":".Net, Node, Django, Nest js",
-        "Frontend":"React, Tailwind, TS, Next JS",
-        "deploy":"Git, Gitlab, Genkins, Docker, AWS"
-        
-      }
+        Backend: ".Net, Node, Django, Nest js",
+        Frontend: "React, Tailwind, TS, Next JS",
+        deploy: "Git, Gitlab, Genkins, Docker, AWS",
+      },
     ],
-    
-    "interests": ["Devops", "Backend Development", "System Architecture"],
+    interests: ["Devops", "Backend Development", "System Architecture"],
   };
 
   return (
- <div
-      className="w-full h-screen max-w-[1140px] m-auto flex flex-col items-center justify-center  p-4"
+    <section
+      className="scroll-mt-24 mx-auto flex w-full max-w-page flex-col items-center px-4 py-16 sm:px-6 sm:py-20 lg:px-8 lg:py-24"
       id="skill"
     >
-      <div className="  flex flex-col items-center text-center">
-        <h2 className="text-4xl md:text-5xl font-bold">Skills</h2>
-        <p className="text-xl font-medium">My technical level</p>
+      <div className="text-center">
+        <h2 className="text-3xl text-ink sm:text-4xl lg:text-5xl">Skills</h2>
+        <p className="mt-2 text-base font-normal text-muted sm:text-lg">My technical level</p>
       </div>
 
-      <div className="max-w-[1140px]   w-full lg:w-auto text-xs md:text-base border-2 border-black rounded-xl p-6 lg:px-28 shadow-2xl mt-4">
-        <pre className="rounded-md font-semibold overflow-hidden">
+      <div className="mt-6 w-full max-w-3xl rounded-xl border-2 border-line bg-surface p-4 shadow-[var(--shadow)] sm:p-6 lg:p-10">
+        <pre className="overflow-x-auto whitespace-pre-wrap break-words text-left font-mono text-xs font-normal leading-relaxed text-ink sm:text-sm md:text-base">
           {JSON.stringify(studentData, null, 2)}
         </pre>
       </div>
-    </div>
-
+    </section>
   );
 };
 

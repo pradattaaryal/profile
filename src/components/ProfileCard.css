@@ -32,7 +32,9 @@
   perspective: 500px;
   transform: translate3d(0, 0, 0.1px);
   position: relative;
-  touch-action: none;
+  touch-action: pan-y;
+  width: min(100%, 400px);
+  margin-inline: auto;
 }
 
 .pc-card-wrapper::before {
@@ -61,9 +63,11 @@
 }
 
 .pc-card {
-  height: 80svh;
-  max-height: 540px;
+  width: 100%;
+  height: auto;
+  max-height: none;
   display: grid;
+  font-family: "Source Sans 3", ui-sans-serif, system-ui, sans-serif;
   aspect-ratio: 0.718;
   border-radius: var(--card-radius);
   position: relative;
@@ -348,9 +352,13 @@
 }
 
 @media (max-width: 768px) {
+  .pc-card-wrapper {
+    width: min(100%, 320px);
+  }
+
   .pc-card {
-    height: 70svh;
-    max-height: 450px;
+    height: auto;
+    max-height: none;
   }
 
   .pc-details {
@@ -396,9 +404,13 @@
 }
 
 @media (max-width: 480px) {
+  .pc-card-wrapper {
+    width: min(100%, 280px);
+  }
+
   .pc-card {
-    height: 60svh;
-    max-height: 380px;
+    height: auto;
+    max-height: none;
   }
 
   .pc-details {
@@ -447,9 +459,13 @@
 }
 
 @media (max-width: 320px) {
+  .pc-card-wrapper {
+    width: min(100%, 240px);
+  }
+
   .pc-card {
-    height: 55svh;
-    max-height: 320px;
+    height: auto;
+    max-height: none;
   }
 
   .pc-details h3 {

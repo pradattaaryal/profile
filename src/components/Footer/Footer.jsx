@@ -1,28 +1,41 @@
-import React from 'react';
-import { FaFacebook, FaInstagram, FaTwitter,FaGithub,FaLinkedin   } from 'react-icons/fa';
- 
-  
- const Footer = () => {
-   return (
-    <div className='max-h-[45vh] border-t-2 mt-44 md:mt-0 border-black border-solid w-full bg-white  ' id='contact'>
-    <div className='max-w-[1140px] h-full    m-auto flex flex-col    items-center'>
-      <h1 className=' p-3 sm:p-5 md:p-10 font-bold   text-lg sm:text-xl  md:text-3xl  xl:text-5xl tracking-wide font-lg  '>Pradatta Aryal</h1>
-      
-      <div className='flex  gap-4 text-lg sm:text-xl  md:text-3xl pb-10'>
-         <a href="https://www.facebook.com/pradatta.aryal.94">  <FaFacebook /></a>
-         <a href="https://www.instagram.com/pradatta_aryal/"> <FaInstagram /></a>
-         <a href="https://www.linkedin.com/in/pradatta-aryal/">  <FaLinkedin />  </a>
-         <a href="https://github.com/pradattaaryal?tab=repositories"> <FaGithub /></a>
-      </div>
-      <p className='p-5 text-sm font-bold'>©copyright expire 2025. all rights reserved </p>
-      </div>
-      </div>
-   )
- }
- 
- export default Footer
+import { FaFacebook, FaInstagram, FaGithub, FaLinkedin } from "react-icons/fa";
 
- /* <FaFacebook />
-          <FaInstagram />
-          <FaTwitter />
-          <TiSocialPinterest size={30} />*/
+const links = [
+  { href: "https://www.facebook.com/pradatta.aryal.94", label: "Facebook", Icon: FaFacebook },
+  { href: "https://www.instagram.com/pradatta_aryal/", label: "Instagram", Icon: FaInstagram },
+  { href: "https://www.linkedin.com/in/pradatta-aryal/", label: "LinkedIn", Icon: FaLinkedin },
+  { href: "https://github.com/pradattaaryal?tab=repositories", label: "GitHub", Icon: FaGithub },
+];
+
+const Footer = () => {
+  return (
+    <footer id="contact" className="scroll-mt-24 mt-auto w-full border-t-2 border-line bg-canvas">
+      <div className="mx-auto flex w-full max-w-page flex-col items-center px-4 py-10 text-center sm:px-6 sm:py-14">
+        <h2 className="text-2xl text-ink sm:text-3xl lg:text-5xl">
+          Pradatta Aryal
+        </h2>
+
+        <div className="mt-6 flex flex-wrap items-center justify-center gap-3 sm:gap-4">
+          {links.map(({ href, label, Icon }) => (
+            <a
+              key={label}
+              href={href}
+              target="_blank"
+              rel="noreferrer"
+              aria-label={label}
+              className="inline-flex h-11 w-11 items-center justify-center rounded-full border border-line text-xl text-ink transition-colors hover:bg-inverse hover:text-inverse-ink sm:text-2xl"
+            >
+              <Icon />
+            </a>
+          ))}
+        </div>
+
+        <p className="mt-8 text-xs font-normal text-muted sm:text-sm">
+          ©copyright expire 2025. all rights reserved
+        </p>
+      </div>
+    </footer>
+  );
+};
+
+export default Footer;

@@ -1,6 +1,4 @@
-"use client"
-
-import { motion } from "framer-motion"
+import { motion } from "framer-motion";
 
 export default function Experience() {
   const experiences = [
@@ -11,9 +9,8 @@ export default function Experience() {
       startDate: "Nov 2025",
       endDate: "Present",
       isCurrent: true,
-      description:
-        "Developed, maintained, and optimized backend .Net fintech applications ",
-      techStack: [".Net","razor", "SQL", "SP"],
+      description: "Developed, maintained, and optimized backend .Net fintech applications ",
+      techStack: [".Net", "razor", "SQL", "SP"],
     },
     {
       company: "Web Expert Nepal",
@@ -24,9 +21,8 @@ export default function Experience() {
       isCurrent: false,
       description:
         "Developed, maintained, and optimized backend applications with scalable API design and deployment best practices.",
-      techStack: [".Net","Nest", "CI/CD", "Git"],
+      techStack: [".Net", "Nest", "CI/CD", "Git"],
     },
-     
     {
       company: "Kutumba Tech",
       role: "Full Stack Developer",
@@ -38,103 +34,91 @@ export default function Experience() {
         "Developed an Online Health Care System with CI/CD pipelines and modular frontend/backend structure.",
       techStack: ["React", ".NET", "SQL", "Docker", "TypeScript"],
     },
-  ]
+  ];
 
   return (
-    <section className="min-h-screen py-20 px-6 lg:px-10 bg-white text-black">
-      <div className="max-w-6xl mx-auto">
-        {/* Header */}
+    <section
+      id="experiences"
+      className="scroll-mt-24 w-full bg-canvas px-4 py-16 text-ink sm:px-6 sm:py-20 lg:px-8 lg:py-24"
+    >
+      <div className="mx-auto max-w-page">
         <motion.div
           initial={{ opacity: 0, y: 40 }}
           whileInView={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.6 }}
           viewport={{ once: true }}
-          className="mb-16 text-center"
+          className="mb-10 text-center sm:mb-14"
         >
-          <h2 className="text-5xl font-extrabold tracking-tight mb-3">
+          <h2 className="text-3xl sm:text-4xl lg:text-5xl">
             Professional Experience
           </h2>
-          <p className="text-gray-600 text-lg font-light">
+          <p className="mx-auto mt-3 max-w-2xl text-base font-normal text-muted sm:text-lg">
             A timeline of my career journey and impactful contributions
           </p>
         </motion.div>
 
-        {/* Bento-like Grid */}
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+        <div className="grid grid-cols-1 gap-5 md:grid-cols-2 xl:grid-cols-3">
           {experiences.map((exp, index) => (
-<motion.div
-  key={index}
-  initial={{ opacity: 0, y: 20 }}
-  whileInView={{ opacity: 1, y: 0 }}
-  transition={{ duration: 0.5, delay: index * 0.1 }}
-  viewport={{ once: true }}
-  className="group relative p-6 bg-white text-black border border-gray-200 rounded-3xl 
-             hover:bg-black hover:text-white 
-             hover:border-gray-800
-             hover:shadow-lg hover:-translate-y-1 transition-all duration-500 flex flex-col justify-between"
->
-  {/* Header */}
-  <div>
-    <div className="flex justify-between items-start mb-3">
-      <div>
-        <h3 className="text-2xl font-semibold tracking-tight">
-          {exp.role}
-        </h3>
-        <p className="text-sm text-gray-600 group-hover:text-gray-300">
-          {exp.company} • {exp.location}
-        </p>
-      </div>
+            <motion.div
+              key={exp.company}
+              initial={{ opacity: 0, y: 20 }}
+              whileInView={{ opacity: 1, y: 0 }}
+              transition={{ duration: 0.5, delay: index * 0.1 }}
+              viewport={{ once: true }}
+              className="group relative flex flex-col justify-between rounded-3xl border border-line-soft bg-surface p-5 text-ink transition-all duration-500 hover:-translate-y-1 hover:border-inverse hover:bg-inverse hover:text-inverse-ink hover:shadow-lg sm:p-6"
+            >
+              <div>
+                <div className="mb-3 flex items-start justify-between gap-3">
+                  <div className="min-w-0">
+                    <h3 className="text-xl sm:text-2xl">{exp.role}</h3>
+                    <p className="mt-1 text-sm text-muted group-hover:text-inverse-muted">
+                      {exp.company} • {exp.location}
+                    </p>
+                  </div>
 
-      {exp.isCurrent && (
-        <span className="text-xs font-semibold px-3 py-1 bg-black text-white rounded-full tracking-wider shadow-sm group-hover:bg-white group-hover:text-black transition-colors duration-500">
-          CURRENT
-        </span>
-      )}
-    </div>
+                  {exp.isCurrent && (
+                    <span className="shrink-0 rounded-full bg-inverse px-3 py-1 text-xs font-medium uppercase tracking-wide text-inverse-ink transition-colors duration-500 group-hover:bg-canvas group-hover:text-ink">
+                      CURRENT
+                    </span>
+                  )}
+                </div>
 
-    {/* Dates */}
-    <p className="text-sm text-gray-500 group-hover:text-gray-300 mb-4 italic">
-      {exp.startDate} – {exp.endDate}
-    </p>
+                <p className="mb-4 text-sm font-normal text-subtle group-hover:text-inverse-muted">
+                  {exp.startDate} – {exp.endDate}
+                </p>
 
-    {/* Description */}
-    <p className="text-gray-700 group-hover:text-gray-200 mb-6 leading-relaxed">
-      {exp.description}
-    </p>
-  </div>
+                <p className="mb-6 text-sm leading-relaxed text-muted group-hover:text-inverse-muted sm:text-base">
+                  {exp.description}
+                </p>
+              </div>
 
-  {/* Tech Stack */}
-  <div className="flex flex-wrap gap-2 mt-auto">
-    {exp.techStack.map((tech, i) => (
-      <motion.div
-        key={i}
-        whileHover={{ scale: 1.05 }}
-        transition={{ type: "spring", stiffness: 250 }}
-        className="text-xs font-medium px-3 py-1 bg-gray-100 text-gray-900 rounded-full border border-gray-300 group-hover:bg-gray-800 group-hover:text-white group-hover:border-gray-700 transition-colors duration-500"
-      >
-        {tech}
-      </motion.div>
-    ))}
-  </div>
-</motion.div>
-
-
+              <div className="mt-auto flex flex-wrap gap-2">
+                {exp.techStack.map((tech) => (
+                  <span
+                    key={tech}
+                    className="rounded-full border border-chip-line bg-chip px-3 py-1 font-sans text-xs font-medium text-chip-ink transition-colors duration-500 group-hover:border-inverse-chip-line group-hover:bg-inverse-chip group-hover:text-inverse-chip-ink"
+                  >
+                    {tech}
+                  </span>
+                ))}
+              </div>
+            </motion.div>
           ))}
         </div>
 
-        {/* Footer Block (optional) */}
         <motion.div
           initial={{ opacity: 0, y: 40 }}
           whileInView={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.6, delay: 0.3 }}
           viewport={{ once: true }}
-          className="mt-16 text-center"
+          className="mt-12 text-center sm:mt-16"
         >
-          <p className="text-gray-700 text-base font-medium">
-            Always exploring new technologies, refining backend architecture, and leading scalable systems.
+          <p className="mx-auto max-w-3xl text-sm font-medium text-muted sm:text-base">
+            Always exploring new technologies, refining backend architecture, and leading scalable
+            systems.
           </p>
         </motion.div>
       </div>
     </section>
-  )
+  );
 }
