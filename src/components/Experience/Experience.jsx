@@ -66,7 +66,7 @@ export default function Experience() {
               whileInView={{ opacity: 1, y: 0 }}
               transition={{ duration: 0.5, delay: index * 0.1 }}
               viewport={{ once: true }}
-              className="group relative flex flex-col justify-between rounded-3xl border border-line-soft bg-surface p-5 text-ink transition-all duration-500 hover:-translate-y-1 hover:border-inverse hover:bg-inverse hover:text-inverse-ink hover:shadow-lg sm:p-6"
+              className="group relative flex flex-col justify-between rounded-3xl border-2 border-line bg-surface p-5 text-ink transition-all duration-500 hover:-translate-y-1 hover:border-inverse hover:bg-inverse hover:text-inverse-ink hover:shadow-lg sm:p-6"
             >
               <div>
                 <div className="mb-3 flex items-start justify-between gap-3">

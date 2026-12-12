@@ -44,7 +44,7 @@ const Skill = () => {
           return (
             <li
               key={item.name}
-              className="flex flex-col items-center justify-center gap-3 rounded-2xl border border-line-soft bg-surface px-2 py-4 text-center"
+              className="flex flex-col items-center justify-center gap-3 rounded-2xl border-2 border-line bg-surface px-2 py-4 text-center"
             >
               <Icon className="text-4xl sm:text-5xl" style={{ color: item.color }} aria-hidden="true" />
               <span className="text-xs font-medium text-ink sm:text-sm">{item.name}</span>
