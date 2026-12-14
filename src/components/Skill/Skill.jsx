@@ -35,7 +35,7 @@ const Skill = () => {
       id="skill"
     >
       <div className="text-center">
-        <h2 className="text-3xl text-ink sm:text-4xl lg:text-5xl">Experties</h2>
+        <h2 className="section-title text-3xl text-ink sm:text-4xl lg:text-5xl">Experties</h2>
       </div>
 
       <ul className="mx-auto mt-8 grid max-w-5xl grid-cols-2 gap-3 min-[420px]:grid-cols-3 sm:grid-cols-4 md:grid-cols-7">

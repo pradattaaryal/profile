@@ -33,7 +33,7 @@ const Portfolio = () => {
   }, []);
 
   return (
-    <section id="projects" className="scroll-mt-24 bg-canvas px-4 py-16 text-ink sm:px-6 sm:py-20 lg:px-8 lg:py-24">
+    <section id="projects" className="scroll-mt-24 bg-canvas px-4 pb-16 pt-10 text-ink sm:px-6 sm:pb-20 sm:pt-10 lg:px-8 lg:pb-24 lg:pt-12">
       <div className="mx-auto max-w-page">
         <motion.div
           initial={{ opacity: 0, y: -40 }}
@@ -42,7 +42,7 @@ const Portfolio = () => {
           transition={{ duration: 0.6 }}
           className="mb-6 text-center sm:mb-8"
         >
-          <h2 className="text-3xl sm:text-4xl lg:text-5xl">Projects</h2>
+          <h2 className="section-title text-3xl sm:text-4xl lg:text-5xl">Projects</h2>
           <p className="mt-2 text-base text-muted sm:text-lg">Most recent work</p>
         </motion.div>
 

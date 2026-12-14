@@ -71,11 +71,11 @@ const Contact = () => {
 
   return (
     <section id="contact" className="scroll-mt-24 bg-canvas px-4 py-16 text-ink sm:px-6 sm:py-20 lg:px-8 lg:py-24">
-      <div className="mx-auto w-full max-w-[72rem] overflow-hidden rounded-xl border-2 border-line bg-surface">
-        <div className="border-b-2 border-line px-4 py-4 sm:px-6">
-          <h2 className="text-base font-bold text-ink">Contact Me</h2>
-        </div>
-
+      <div className="mx-auto w-full max-w-[72rem]">
+        <h2 className="section-title mb-6 text-center text-3xl text-ink sm:mb-8 sm:text-4xl lg:text-5xl">
+          Contact Me
+        </h2>
+        <div className="overflow-hidden rounded-xl border-2 border-line bg-surface">
         <form onSubmit={onSubmit} noValidate>
           <div className="flex flex-col gap-6 px-4 py-4 sm:px-6 md:flex-row md:gap-0">
             <div className="flex w-full flex-col gap-4 md:w-[58%] md:shrink-0 md:border-e-2 md:border-line md:pe-10">
@@ -124,7 +124,7 @@ const Contact = () => {
               />
               <div className="text-center">
                 <h3 className="text-base font-medium text-ink">Pradatta Aryal</h3>
-                <p className="text-sm font-normal text-muted">Full-Stack Developer</p>
+                <p className="section-title text-sm font-normal text-muted">Full-Stack Developer</p>
               </div>
               <div className="flex flex-wrap items-center justify-center gap-3">
                 {socials.map(({ href, label, Icon, color, darkColor }) => (
@@ -164,6 +164,7 @@ const Contact = () => {
             </button>
           </div>
         </form>
+        </div>
       </div>
     </section>
   );

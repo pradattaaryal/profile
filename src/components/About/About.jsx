@@ -37,10 +37,10 @@ const AboutMe = () => {
               <IoLocationOutline className="h-5 w-5 shrink-0" />
               <span>Kathmandu, Nepal</span>
             </div>
-            <h1 className="mt-4 text-3xl text-ink sm:text-4xl lg:text-5xl">
+            <h1 className="section-title mt-4 text-3xl text-ink sm:text-4xl lg:text-5xl">
               Hi, I&apos;m Pradatta Aryal
             </h1>
-            <p className="mt-2 font-sans text-lg font-medium leading-snug text-ink sm:text-xl lg:text-2xl">
+            <p className="section-title mt-2 text-lg leading-snug text-ink sm:text-xl lg:text-2xl">
               Full-Stack Developer
             </p>
             <p className="mt-4 max-w-prose text-base leading-relaxed text-muted sm:text-lg">
